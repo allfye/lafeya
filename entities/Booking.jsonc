@@ -1,0 +1,82 @@
+{
+    "name": "Booking",
+    "type": "object",
+    "properties": {
+        "branch_name": {
+            "type": "string"
+        },
+        "branch_address": {
+            "type": "string"
+        },
+        "service_name": {
+            "type": "string"
+        },
+        "service_category": {
+            "type": "string"
+        },
+        "service_price": {
+            "type": "number"
+        },
+        "service_duration": {
+            "type": "number"
+        },
+        "service_image": {
+            "type": "string"
+        },
+        "stylist_name": {
+            "type": "string"
+        },
+        "stylist_specialization": {
+            "type": "string"
+        },
+        "stylist_image": {
+            "type": "string"
+        },
+        "booking_date": {
+            "type": "string",
+            "format": "date"
+        },
+        "booking_time": {
+            "type": "string"
+        },
+        "total_price": {
+            "type": "number"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "active",
+                "completed",
+                "cancelled"
+            ],
+            "default": "active"
+        },
+        "queue_number": {
+            "type": "string"
+        },
+        "queue_position": {
+            "type": "number"
+        },
+        "estimated_wait_minutes": {
+            "type": "number"
+        },
+        "queue_status": {
+            "type": "string",
+            "enum": [
+                "waiting",
+                "in_progress",
+                "ready",
+                "completed"
+            ],
+            "default": "waiting"
+        }
+    },
+    "required": [
+        "branch_name",
+        "service_name",
+        "stylist_name",
+        "booking_date",
+        "booking_time",
+        "total_price"
+    ]
+}

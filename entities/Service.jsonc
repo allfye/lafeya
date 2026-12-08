@@ -1,0 +1,39 @@
+{
+    "name": "Service",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "category": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "price": {
+            "type": "number"
+        },
+        "duration": {
+            "type": "number"
+        },
+        "image": {
+            "type": "string"
+        },
+        "rating": {
+            "type": "number"
+        },
+        "best_seller": {
+            "type": "boolean"
+        },
+        "sort_order": {
+            "type": "number"
+        }
+    },
+    "required": [
+        "name",
+        "category",
+        "price",
+        "duration"
+    ]
+}

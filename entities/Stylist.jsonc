@@ -1,0 +1,28 @@
+{
+  "name": "Stylist",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "specialization": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "reviews": {
+      "type": "number"
+    },
+    "categories": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "specialization"
+  ]
+}

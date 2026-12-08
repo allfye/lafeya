@@ -1,0 +1,21 @@
+# Flutter / Dart build & IDE artifacts
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Secrets & environment files (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Android / iOS generated artifacts
+android/.gradle/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+*.iml
+.idea/
+.vscode/
+.DS_Store

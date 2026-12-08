@@ -1,0 +1,28 @@
+{
+    "name": "Branch",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "address": {
+            "type": "string"
+        },
+        "distance": {
+            "type": "string"
+        },
+        "image": {
+            "type": "string"
+        },
+        "phone": {
+            "type": "string"
+        },
+        "hours": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "name",
+        "address"
+    ]
+}
