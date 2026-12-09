@@ -127,7 +127,7 @@ class TicketScreen extends StatelessWidget {
 
     if (booking == null) {
       return ListView(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
         children: [
           Text(
             'Tiket Antrean',
@@ -198,7 +198,7 @@ class TicketScreen extends StatelessWidget {
       color: LafeyaColors.dustyRose,
       onRefresh: appState.loadBookings,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
         children: [
           Text(
             'Tiket Antrean',

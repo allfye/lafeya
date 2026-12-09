@@ -26,6 +26,40 @@ class LafeyaColors {
     end: Alignment.bottomRight,
     colors: [dustyRose, dustyRoseLight],
   );
+
+  static const LinearGradient goldGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [goldAccent, Color(0xFFE8C766), goldAccent],
+  );
+
+  static List<BoxShadow> get softShadow => [
+        BoxShadow(
+          color: softBrown.withOpacity(0.10),
+          blurRadius: 24,
+          offset: const Offset(0, 6),
+        ),
+        BoxShadow(
+          color: softBrown.withOpacity(0.05),
+          blurRadius: 8,
+          offset: const Offset(0, 2),
+        ),
+      ];
+
+  static BoxDecoration cardDecoration({
+    Color? color,
+    double radius = 24,
+    Color? borderColor,
+  }) {
+    return BoxDecoration(
+      color: color ?? surfaceWhite,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(
+        color: borderColor ?? borderCream.withOpacity(0.7),
+      ),
+      boxShadow: softShadow,
+    );
+  }
 }
 
 class LafeyaTheme {

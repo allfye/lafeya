@@ -22,178 +22,219 @@ class ServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return Container(
+      decoration: LafeyaColors.cardDecoration(radius: 24),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Stack(
-              children: [
-                LafeyaNetworkImage(
-                  imageUrl: service.image,
-                  width: double.infinity,
-                  height: 136,
-                ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.18),
-                        ],
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  LafeyaNetworkImage(
+                    imageUrl: service.image,
+                    width: double.infinity,
+                    height: 168,
+                  ),
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.black.withOpacity(0.28),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                if (service.bestSeller)
+                  if (service.bestSeller)
+                    Positioned(
+                      top: 12,
+                      left: 12,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: LafeyaColors.goldAccent,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: const Text(
+                          'BEST SELLER',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.8,
+                            color: LafeyaColors.softBrown,
+                          ),
+                        ),
+                      ),
+                    ),
                   Positioned(
                     top: 10,
-                    left: 10,
+                    right: 10,
+                    child: Material(
+                      color: LafeyaColors.surfaceWhite.withOpacity(0.9),
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: onToggleFavorite,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(
+                            isFavorite ? Icons.favorite : Icons.favorite_border,
+                            size: 18,
+                            color: isFavorite
+                                ? LafeyaColors.dustyRose
+                                : LafeyaColors.softBrown,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 10,
+                    right: 10,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: LafeyaColors.goldAccent,
+                        color: LafeyaColors.surfaceWhite.withOpacity(0.9),
                         borderRadius: BorderRadius.circular(999),
                       ),
-                      child: const Text(
-                        'BEST SELLER',
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                          color: LafeyaColors.softBrown,
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.star,
+                            size: 13,
+                            color: LafeyaColors.goldAccent,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            service.rating.toStringAsFixed(1),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: LafeyaColors.softBrown,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Material(
-                    color: LafeyaColors.surfaceWhite.withOpacity(0.92),
-                    shape: const CircleBorder(),
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: onToggleFavorite,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: Icon(
-                          isFavorite ? Icons.favorite : Icons.favorite_border,
-                          size: 18,
-                          color: isFavorite
-                              ? LafeyaColors.dustyRose
-                              : LafeyaColors.softBrown,
-                        ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      service.category.toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.0,
+                        color: LafeyaColors.dustyRose.withOpacity(0.8),
                       ),
                     ),
-                  ),
-                ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    service.category.toUpperCase(),
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.1,
-                      color: LafeyaColors.dustyRose,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    service.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: LafeyaTheme.displayFont(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.star,
-                        size: 13,
-                        color: LafeyaColors.goldAccent,
+                    const SizedBox(height: 3),
+                    Text(
+                      service.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: LafeyaTheme.displayFont(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                       ),
-                      const SizedBox(width: 4),
+                    ),
+                    if (service.description.isNotEmpty) ...[
+                      const SizedBox(height: 5),
                       Text(
-                        service.rating.toStringAsFixed(1),
+                        service.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      const Icon(
-                        Icons.schedule,
-                        size: 13,
-                        color: LafeyaColors.mutedBrown,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        LafeyaFormatters.duration(service.duration),
-                        style: const TextStyle(
-                          fontSize: 12,
+                          height: 1.45,
                           color: LafeyaColors.mutedBrown,
                         ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        LafeyaFormatters.rupiah(service.price),
-                        style: LafeyaTheme.displayFont(
-                          fontSize: 16,
-                          color: LafeyaColors.dustyRose,
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.schedule,
+                          size: 14,
+                          color: LafeyaColors.mutedBrown,
                         ),
-                      ),
-                      FilledButton(
-                        onPressed: onReserve,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: LafeyaColors.dustyRose,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        child: const Text(
-                          'Reservasi',
-                          style: TextStyle(
+                        const SizedBox(width: 5),
+                        Text(
+                          LafeyaFormatters.duration(service.duration),
+                          style: const TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.w600,
+                            color: LafeyaColors.mutedBrown,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Divider(
+                      height: 1,
+                      color: LafeyaColors.borderCream.withOpacity(0.8),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          LafeyaFormatters.rupiah(service.price),
+                          style: LafeyaTheme.displayFont(
+                            fontSize: 18,
+                            color: LafeyaColors.dustyRose,
+                          ),
+                        ),
+                        FilledButton(
+                          onPressed: onReserve,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: LafeyaColors.dustyRose,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 9,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          child: const Text(
+                            'Reservasi',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

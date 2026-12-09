@@ -97,57 +97,16 @@ class _CatalogScreenState extends State<CatalogScreen> {
         ]);
       },
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Katalog Layanan',
-                      style: LafeyaTheme.displayFont(fontSize: 24),
-                    ),
-                    const SizedBox(height: 2),
-                    const Text(
-                      'Temukan perawatan sempurna untuk Anda',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: LafeyaColors.mutedBrown,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              FilledButton.icon(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => BookingScreen(appState: widget.appState),
-                    ),
-                  );
-                },
-                style: FilledButton.styleFrom(
-                  backgroundColor: LafeyaColors.dustyRose,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 9,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                icon: const Icon(Icons.add, size: 16),
-                label: const Text(
-                  'Booking',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                ),
-              ),
-            ],
+          Text(
+            'Katalog Layanan',
+            style: LafeyaTheme.displayFont(fontSize: 26),
+          ),
+          const SizedBox(height: 2),
+          const Text(
+            'Temukan perawatan sempurna untuk Anda',
+            style: TextStyle(fontSize: 13, color: LafeyaColors.mutedBrown),
           ),
           const SizedBox(height: 16),
           TextField(

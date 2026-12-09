@@ -116,8 +116,8 @@ export default function Login() {
                 {/* Form card */}
                 <div className="pb-4">
                     <div className="bg-card rounded-3xl soft-shadow border border-border/40 p-6 sm:p-7 animate-slide-up">
-                    <h2 className="font-display text-2xl font-semibold text-foreground">Selamat Datang Kembali</h2>
-                    <p className="text-sm text-muted-foreground mt-1">Masuk untuk mereservasi perawatan Anda</p>
+                    <h2 className="font-display text-2xl font-semibold text-foreground text-center">Selamat Datang Kembali</h2>
+                    <p className="text-sm text-muted-foreground mt-1 text-center">Masuk untuk mereservasi perawatan Anda</p>
 
                     <button
                         onClick={handleGoogle}

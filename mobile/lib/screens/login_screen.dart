@@ -215,7 +215,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                   const SizedBox(height: 28),
-                  Card(
+                  Container(
+                    decoration: LafeyaColors.cardDecoration(radius: 26),
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Column(
@@ -223,11 +224,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           Text(
                             'Selamat Datang Kembali',
+                            textAlign: TextAlign.center,
                             style: LafeyaTheme.displayFont(fontSize: 22),
                           ),
                           const SizedBox(height: 4),
                           const Text(
                             'Masuk untuk mereservasi perawatan Anda',
+                            textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
                               color: LafeyaColors.mutedBrown,

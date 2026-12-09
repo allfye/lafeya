@@ -165,7 +165,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ]);
       },
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
         children: [
           Text('Profil Saya', style: LafeyaTheme.displayFont(fontSize: 26)),
           const SizedBox(height: 2),
